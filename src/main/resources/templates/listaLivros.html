@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <title>Lista de Livros</title>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
     <script>
         function showModal(modalId) {
             document.getElementById(modalId).style.display = 'block';
@@ -13,41 +15,54 @@
         }
     </script>
 </head>
-<body>
-    <div th:insert="~{fragments/header :: cabecalho}"></div>
-    <h2>Lista de Livros</h2>
-    <br>
-    <table>
-        <thead>
-        <tr>
-            <th>Dados do Livro</th>
-            <th>Ações</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="livro: ${listaLivros}">
-            <td th:text="${livro.autor + ' - ' + livro.titulo}"></td>
-            <td><button th:attr="onclick=|showModal('${'infoModal' + livro.id}')|">+ info</button></td>
-        </tr>
-        </tbody>
-    </table>
-    <div th:each="livro : ${listaLivros}" th:attr="id=${'infoModal' + livro.id}" style="display: none">
-        <p>
-            ID: <span th:text="${livro.id}"></span><br>
-            Título: <span th:text="${livro.titulo}"></span><br>
-            Autor: <span th:text="${livro.autor}"></span><br>
-            Gênero: <span th:text="${livro.genero.descricao}"></span><br>
-            Páginas: <span th:text="${livro.paginas}"></span><br>
-            Editora: <span th:text="${livro.editora}"></span><br>
-            ISBN: <span th:text="${livro.isbn}"></span><br>
-            Data de Publicação: <span th:text="${livro.dataPublicacao}"></span><br>
-            Preço: <span th:text="${livro.preco}"></span><br>
 
-            <a th:href="@{/livros/update/{id}(id = ${livro.id})}">Editar</a>
-            | <a th:href="@{/livros/deletar/{id}(id = ${livro.id})}">Deletar</a>
-        </p>
-        <button th:attr="onclick=|hideModal('${'infoModal' + livro.id}')|">Fechar</button>
-    </div>
-    <div th:insert="~{fragments/footer :: rodape}"></div>
+<body>
+    <main class="layout">
+        <div class="full-span" th:insert="~{fragments/header :: cabecalho}"></div>
+        <h2 class="title">Lista de Livros</h2>
+        
+        <table class="full-span">
+            <thead>
+                <tr>
+                    <th>Dados do Livro</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="livro: ${listaLivros}">
+                    <td th:text="${livro.autor + ' - ' + livro.titulo}"></td>
+                    <td><button th:attr="onclick=|showModal('${'infoModal' + livro.id}')|">+ info</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div th:each="livro : ${listaLivros}" th:attr="id=${'infoModal' + livro.id}" style="display: none">
+            <dl class="info-grid">
+                <dt>ID:</dt>
+                <dd th:text="${livro.id}"></dd>
+                <dt>Título:</dt>
+                <dd th:text="${livro.titulo}"></dd>
+                <dt>Autor:</dt>
+                <dd th:text="${livro.autor}"></dd>
+                <dt>Gênero:</dt>
+                <dd th:text="${livro.genero.descricao}"></dd>
+                <dt>Páginas:</dt>
+                <dd th:text="${livro.paginas}"></dd>
+                <dt>Editora:</dt>
+                <dd th:text="${livro.editora}"></dd>
+                <dt>ISBN:</dt>
+                <dd th:text="${livro.isbn}"></dd>
+                <dt>Data de Publicação:</dt>
+                <dd th:text="${livro.dataPublicacao}"></dd>
+                <dt>Preço:</dt>
+                <dd th:text="${livro.preco}"></dd>
+
+                <a class="link" th:href="@{/livros/update/{id}(id = ${livro.id})}">Editar</a>
+                <a class="link" th:href="@{/livros/deletar/{id}(id = ${livro.id})}">Deletar</a>
+            </dl>
+            <button class="button" th:attr="onclick=|hideModal('${'infoModal' + livro.id}')|">Fechar</button>
+        </div>
+        <div class="full-span" th:insert="~{fragments/footer :: rodape}"></div>
+    </main>
 </body>
+
 </html>
