@@ -7,7 +7,7 @@
 </head>
 <body>
 <main class="layout">
-  <div th:insert="~{fragments/header :: cabecalho}"></div>
+  <div class="full-span" th:insert="~{fragments/header :: cabecalho}"></div>
   <form class="book-form" method="post" th:action="@{/livros/cadastrar}" th:object="${livro}">
     <h2 class="book-form__title title">Cadastro de Livro</h2>
     <input placeholder="lorem ipsum" type="hidden" th:field="*{id}">
@@ -54,7 +54,7 @@
       <button class="button" type="submit">Salvar</button>
     </div>
   </form>
-  <div th:insert="~{fragments/footer :: rodape}"></div>
+  <div class="full-span" th:insert="~{fragments/footer :: rodape}"></div>
 </main>
 
 </body>
